@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
+
+    alias(libs.plugins.kotlin.compose)
 }
 
 android {
@@ -17,9 +19,6 @@ android {
         compose = true   // 🔥 REQUIRED FOR COMPOSE
     }
 
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.3"  // 🔥 REQUIRED
-    }
 
     buildTypes {
         release {

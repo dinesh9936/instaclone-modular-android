@@ -8,10 +8,13 @@ import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
 
 @Composable
-fun InstaImage(url: String, size: Int = 80) {
+fun InstaImage(
+    url: String,
+    modifier: Modifier = Modifier.size(100.dp)
+) {
     Image(
         painter = rememberAsyncImagePainter(url),
         contentDescription = null,
-        modifier = Modifier.size(size.dp)
+        modifier = modifier
     )
 }

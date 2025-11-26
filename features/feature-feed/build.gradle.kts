@@ -45,6 +45,8 @@ dependencies {
     implementation(project(":core:core-ui"))
     implementation(project(":core:core-network"))
     implementation(project(":core:core-database"))
+    implementation(libs.androidx.compose.material.icons.extended)
+
 
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(platform(libs.androidx.compose.bom.v20230901))

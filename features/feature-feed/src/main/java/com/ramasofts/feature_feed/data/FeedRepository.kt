@@ -1,5 +1,6 @@
 package com.ramasofts.feature_feed.data
 
+import android.util.Log
 import com.ramasofts.core_database.dao.PostDao
 import com.ramasofts.core_database.mapper.toEntity
 import com.ramasofts.core_network.api.ApiService
@@ -19,10 +20,10 @@ class FeedRepository @Inject constructor(
             entities.map { e ->
                 Post(
                     id = e.id,
-                    username = e.username,
-                    profileImage = e.profileImage,
-                    imageUrl = e.imageUrl,
-                    caption = e.caption
+                    title = e.title,
+                    url = e.url,
+                    albumId = e.albumId,
+                    thumbnailUrl = e.thumbnailUrl
                 )
             }
         }
@@ -35,6 +36,7 @@ class FeedRepository @Inject constructor(
             dao.insertPosts(response.map { it.toEntity() })
             ApiResult.Success(Unit)
         } catch (e: Exception) {
+            Log.d("TAG", "refreshFeed: $e")
             ApiResult.Error(e.message ?: "Unknown Error")
         }
     }

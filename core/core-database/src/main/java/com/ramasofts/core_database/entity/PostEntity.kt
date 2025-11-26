@@ -5,9 +5,9 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "posts")
 data class PostEntity(
-    @PrimaryKey val id: String,
-    val username: String,
-    val profileImage: String,
-    val imageUrl: String,
-    val caption: String
+    @PrimaryKey val id: Int,
+    val albumId: Int,
+    val title: String,
+    val url: String,
+    val thumbnailUrl: String
 )

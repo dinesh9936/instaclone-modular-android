@@ -13,7 +13,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    private const val BASE_URL = "https://myapi.com/"   // You can replace later
+    private const val BASE_URL = "https://jsonplaceholder.typicode.com/"   // You can replace later
 
     @Provides
     @Singleton

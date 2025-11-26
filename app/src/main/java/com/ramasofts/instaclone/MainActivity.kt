@@ -40,7 +40,9 @@ class MainActivity : ComponentActivity() {
 fun AppEntry() {
     val navController = rememberNavController()
     Scaffold(
-        topBar = { /* optional global topbar */ },
+        topBar = {
+
+        },
         bottomBar = { AppBottomBar(navController) }
     ) { innerPadding ->
         AppNavHost(navController = navController, modifier = Modifier.padding(innerPadding))
@@ -56,14 +58,12 @@ fun AppBottomBar(navController: NavHostController) {
     )
 
     NavigationBar {
-        // use currentBackStackEntryAsState if you want active highlighting
         items.forEach { item ->
             NavigationBarItem(
                 icon = { Icon(item.icon, contentDescription = item.label) },
                 label = { Text(item.label) },
-                selected = false, // optional: compute from navController.currentBackStackEntry
+                selected = false,
                 onClick = { navController.navigate(item.route) {
-                    // avoid multiple copies
                     launchSingleTop = true
                     restoreState = true
                 } }

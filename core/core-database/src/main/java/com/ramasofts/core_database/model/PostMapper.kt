@@ -6,9 +6,9 @@ import com.ramasofts.core_network.model.PostNetworkModel
 fun PostNetworkModel.toEntity(): PostEntity {
     return PostEntity(
         id = id,
-        username = username,
-        profileImage = profileImage,
-        imageUrl = postImage,
-        caption = caption
+        title = title,
+        url = url,
+        thumbnailUrl = thumbnailUrl,
+        albumId = albumId
     )
 }

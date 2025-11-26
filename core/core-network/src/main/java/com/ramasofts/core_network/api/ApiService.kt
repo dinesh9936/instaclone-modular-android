@@ -5,6 +5,6 @@ import retrofit2.http.GET
 
 interface ApiService {
 
-    @GET("posts")
+    @GET("photos")
     suspend fun getPosts(): List<PostNetworkModel>
 }

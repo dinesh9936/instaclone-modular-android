@@ -7,7 +7,7 @@ import com.ramasofts.core_database.entity.PostEntity
 
 @Database(
     entities = [PostEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class InstaDatabase : RoomDatabase() {
